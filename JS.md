@@ -70,14 +70,43 @@ Object.create(null)
 Методы массива, перебирающие элементы массива
 
 “hello world”.repeating(3) -> hello world hello world hello world. Как реализовать?
+изи https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Global_Objects/String/repeat
 
 Браузерные события элементов. Отмена дефолтных событий браузера
+https://learn.javascript.ru/introduction-browser-events
+https://learn.javascript.ru/default-browser-action
 
 Всплытие и перехват событий
+https://learn.javascript.ru/event-bubbling
 
 Делегирование. Пример
+https://learn.javascript.ru/event-delegation
 
 Напишите функцию F, так чтобы new F === F
+function F() { if (!(this instanceof F)) { return new F() }; ... }
+
+имплементация new
+function New(func) {
+    var res = {};
+    if (func.prototype !== null) {
+        res.__proto__ = func.prototype;
+    }
+    var ret = func.apply(res, Array.prototype.slice.call(arguments, 1));
+    if ((typeof ret === "object" || typeof ret === "function") && ret !== null) {
+        return ret;
+    }
+    return res;
+}
+
+function newOperator(Constr, args) {
+  var thisValue = Object.create(Constr.prototype); // (1)
+  var result = Constr.apply(thisValue, args);
+  if (typeof result === 'object' && result !== null) {
+    return result; // (2)
+  }
+  return thisValue;
+}
+https://habrahabr.ru/post/140810/
 
 Function Declaration при use strict видны только внутри блока, в котором объявлены. 
 
@@ -97,3 +126,6 @@ https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Global_Objects/Ob
 
 модули
 https://learn.javascript.ru/modules
+
+fetch 
+https://learn.javascript.ru/fetch
